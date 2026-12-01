@@ -23,7 +23,7 @@ Total time: **28 minutes and 8 seconds**. Estimated session cost: **~$7.75**.
 
 ## The Task
 
-Build a CLI authentication system for a Claude Code plugin marketplace:
+Build a CLI authentication system for a multi-harness AI engineering tooling suite:
 
 | Component | What it does |
 |-----------|-------------|
@@ -152,7 +152,7 @@ This wasn't a simple "write 8 files" task. The session included:
 
 1. **Project analysis** — Read the hub structure, identified 2 repos, understood the existing OAuth backend
 2. **Graph scan** — 8 queries across a 4,155-node code graph (563 files, 9,219 edges)
-3. **External research** — Agent spawn to research CodeRabbit CLI packaging and Claude Code plugin commands
+3. **External research** — Agent spawn to research CLI packaging and harness slash commands
 4. **4 interactive scope decisions** — Auth runtime, command naming, distribution model, token storage location
 5. **2 scope expansions** — Developer added repo split requirement and config consolidation mid-planning
 6. **Impact analysis** — 89-file blast radius check for config references, 16-file install reference check

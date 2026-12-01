@@ -108,7 +108,7 @@ The `/design-forge:ux-researcher` skill was invoked twice in a prior session, pr
 | `/use-cases/customer-service` | Air Canada ruling, unauthorized promises |
 | `/use-cases/real-estate` | Fair Housing Act, steering language detection |
 | `/pricing` | 4-tier cards (Free/$29/$99/Enterprise) + 6 FAQ items |
-| `/playground` | Interactive evaluation demo with 4 examples, ruleset selector, animated verdicts |
+| `/playground` | Interactive evaluation sandbox with 4 examples, ruleset selector, animated verdicts |
 | `/blog` | Article grid with categories, 6 research-backed posts |
 | `/about` | Mission, values, timeline, constitutional AI attribution |
 

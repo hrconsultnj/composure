@@ -1,50 +1,51 @@
-# Privacy Policy — Composure Plugin
+# Privacy Policy — Composure
 
 **Effective date:** March 21, 2026
-**Plugin:** Composure (Claude Code plugin)
+**Product:** Composure (multi-harness AI engineering tooling)
 **Author:** Helder Rodrigues / HR Business Consulting
 
 ## Summary
 
-Composure runs entirely on your local machine. It does not collect, transmit, or store any user data externally.
+Composure's code analysis, enforcement hooks, knowledge graph, and persistent memory run locally on your machine. Your source code is never uploaded or transmitted to external servers by Composure's local tooling.
 
-## What the plugin does
+## What Composure does locally
 
 - Parses your source code locally using tree-sitter (WebAssembly) to build a structural knowledge graph
 - Stores the graph in a SQLite database on your machine at `.composure/graph/graph.db`
-- Runs shell scripts locally as Claude Code hooks (no network calls)
-- Provides MCP tools that Claude Code queries locally via stdio
+- Runs deterministic hook scripts locally across your configured AI harnesses (Claude Code, Codex, Antigravity, OpenCode, Poolside, Kimi, Grok, DeepSeek, Muse, and ZCode) with no network calls
+- Provides local MCP servers that your AI harnesses query via stdio
+- Runs the local Control Panel interface on your machine
 
 ## Data collection
 
-**None.** Composure does not:
+Composure's local hooks, knowledge graph, and MCP servers do not:
 
-- Send any data to external servers
-- Collect analytics or telemetry
-- Track usage patterns
-- Make any network requests
-- Access any data outside your project directory
-- Store data anywhere other than your local filesystem
+- Send your source code to external servers
+- Collect code telemetry or track coding patterns externally
+- Access data outside your configured workspace and `~/.composure/` directory
 
-## Data storage
+Account authentication (via [composure-pro.com](https://composure-pro.com)) is used only when signing in or syncing licensed entitlements via the installer or `/composure:sync`.
 
-All data created by Composure stays on your machine:
+## Local data storage
+
+Data created by Composure is stored on your machine:
 
 | Data | Location | Purpose |
 |------|----------|---------|
-| Code graph | `.composure/graph/graph.db` | AST-based function/import/call relationships |
+| Code graph | `.composure/graph/graph.db` | AST-based function, import, and call relationships |
 | Task queue | `tasks-plans/tasks.md` | Code quality tasks logged by hooks |
-| Plugin config | `.composure/no-bandaids.json` (or `.claude/no-bandaids.json`) | Per-project type-safety rules |
+| Project config | `.composure/no-bandaids.json` | Per-project type-safety and quality rules |
+| User state | `~/.composure/` | Local CLI, Control Panel state, and harness configuration |
 
-All of these are local files in your project directory. Delete them at any time to remove all Composure data.
+Delete these local files or directories at any time to remove all local Composure data.
 
 ## Third-party services
 
-Composure does not integrate with or send data to any third-party services. The plugin communicates only with Claude Code via the local MCP stdio protocol.
+Composure's local hooks and MCP servers communicate locally with your configured AI harnesses via the MCP stdio protocol and local hook scripts.
 
 ## Changes to this policy
 
-Updates to this policy will be posted in this file in the Composure repository. The effective date at the top will be updated accordingly.
+Updates to this policy will be posted in this file in the [hrconsultnj/composure](https://github.com/hrconsultnj/composure) repository. The effective date at the top will be updated accordingly.
 
 ## Contact
 

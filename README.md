@@ -1,64 +1,100 @@
 <p align="center">
-  <img src="assets/hero-ecosystem.png" alt="Composure — code quality, security, testing, CI/CD, and design for Claude Code" width="800">
+  <img src="assets/hero-ecosystem.png" alt="Composure — multi-harness AI engineering tooling: code quality hooks, knowledge graph, persistent memory, skill suites, and Control Panel" width="800">
+</p>
+
+<p align="center">
+  <a href="https://composure-pro.com/install.sh"><img src="https://img.shields.io/badge/Install-macOS_%2F_Linux-111827?style=for-the-badge&logo=apple" alt="Install on macOS / Linux"></a>
+  <a href="https://composure-pro.com/install.ps1"><img src="https://img.shields.io/badge/Install-Windows_(PowerShell)-0078D6?style=for-the-badge&logo=windows" alt="Install on Windows"></a>
+  <a href="https://composure-pro.com"><img src="https://img.shields.io/badge/Composure-composure--pro.com-2563EB?style=for-the-badge" alt="Composure Website"></a>
 </p>
 
 # Composure
 
-**A plugin system for Claude Code that catches architecture, security, and quality issues inline — before they reach a commit.**
+**Multi-harness AI engineering tooling — code quality hooks, knowledge graph, persistent memory, skill suites, and Control Panel across Claude Code, Codex, Antigravity, OpenCode, Poolside, Kimi, Grok, DeepSeek, Muse, and ZCode.**
 
-Claude writes code fast. Composure makes sure it writes it right — enforcement hooks that run outside the model at zero token cost, architecture skills that load current patterns instead of stale training data, and a structural code graph that understands your whole project.
+AI coding harnesses write code fast. Composure makes sure it is built right — deterministic enforcement hooks that run outside the model at zero token cost, a local SQLite knowledge graph that maps your codebase structurally, persistent Cortex memory across sessions and models, curated skill suites, and a local Control Panel to manage everything in one place.
 
 **Docs, account, and full reference → [composure-pro.com](https://composure-pro.com)**
 
-> This repository is the public home for Composure — the showcase, use-cases, and where you file issues and pull requests. The plugins are distributed as a built artifact (see Install); the source lives in a separate maintained repository.
+> This repository (`hrconsultnj/composure`) is the public home for Composure — the showcase, [use-cases](use-cases/), and where you file issues and pull requests. The Composure runtime and skill suites are distributed as signed release artifacts via the installers below; product source is maintained separately.
+
+## Supported Harnesses
+
+Composure integrates natively with your AI coding harnesses from a single install:
+
+- **Claude Code**
+- **Codex**
+- **Antigravity**
+- **OpenCode**
+- **Poolside**
+- **Kimi**
+- **Grok**
+- **DeepSeek**
+- **Muse**
+- **ZCode**
 
 ## Install
 
-One command — fresh install or update, macOS / Linux / Windows:
+One command — fresh install or update. Sets up the Composure CLI, Control Panel, local MCP servers, hooks, and skills under `~/.composure/`, authenticates your account, and wires up your installed harnesses.
+
+#### macOS / Linux
 
 ```bash
-pnpm dlx create-composure
+curl -fsSL https://composure-pro.com/install.sh | sh
 ```
 
-It installs the suite, authenticates your account in the browser, and sets up `~/.composure/`. (`bunx`/`npx create-composure` also work.) Already inside Claude Code? Run `/composure:sync` to bring everything current.
+#### Windows (PowerShell)
 
-Then initialize in any project:
+```powershell
+irm https://composure-pro.com/install.ps1 | iex
+```
+
+#### Windows (CMD)
+
+```cmd
+curl -fsSL https://composure-pro.com/install.cmd -o %TEMP%\composure-install.cmd && %TEMP%\composure-install.cmd
+```
+
+Already running inside a supported harness? Run `/composure:sync` to bring your installation current, then initialize in any project:
 
 ```
 /composure:initialize
 ```
 
-Detects your stack, builds the code graph, and pulls in the companion plugins your project needs.
+This detects your stack, builds the local code knowledge graph, and enables the companion suites your project needs.
 
 ## What's in the suite
 
-| Plugin | What it does |
-|--------|--------------|
-| **Composure** | Code-quality enforcement, architecture skills, the code graph, Cortex memory, and the task queue — the foundation the others build on. |
-| **Sentinel** | Security — secret detection on every write, insecure-pattern blocking, dependency CVE auditing, HTTP header analysis. |
-| **Testbench** | Convention-aware test generation that reads your existing tests to match style, plus coverage nudges. |
-| **Shipyard** | CI/CD generation and validation — GitHub Actions / GitLab / Bitbucket, Dockerfiles, production-readiness checks. |
-| **Design Forge** | Premium web design patterns — components, animations, 3D, accessibility-first. |
+| Suite / Component | What it does |
+|-------------------|--------------|
+| **Composure** | Code-quality enforcement hooks, architecture skills, local SQLite knowledge graph, Cortex persistent memory, and task tracking. |
+| **Control Panel** | Local workspace and harness control surface for managing connected harnesses, account status, skill suites, and project telemetry. |
+| **Sentinel** | Security — secret detection on every write, insecure-pattern blocking, dependency CVE auditing, and HTTP header analysis. |
+| **Testbench** | Convention-aware test generation that reads your existing tests to match style, plus coverage checks. |
+| **Shipyard** | CI/CD generation and validation — GitHub Actions / GitLab / Bitbucket, Dockerfiles, and production-readiness checks. |
+| **Design Forge** | Web design systems and UI architecture — components, motion, 3D gating, SEO, and accessibility-first workflows. |
 
-Full skill and hook reference lives on the website — this repo stays focused on showing what the suite does, not documenting every internal.
+Full skill, hook, and Control Panel reference lives on [composure-pro.com](https://composure-pro.com) — this repository stays focused on showcasing what Composure does and tracking community issues.
 
-## How it works (three layers)
+## How it works
 
 <p align="center">
   <img src="assets/hook-pipeline.png" alt="Composure's hook enforcement pipeline" width="800">
 </p>
 
-- **Hooks — the enforcer.** Shell scripts that fire on every Read/Edit/Write, outside the LLM at zero token cost. The agent can't bypass them.
-- **Skills — the playbook.** Slash commands for architecture, security, testing, CI/CD, and audits — each loading current, framework-specific guidance.
-- **The graph — the brain.** A multi-language SQLite knowledge graph of your whole project (code, migrations, config, docs) Claude queries for instant structural answers.
+- **Hooks — the enforcer.** Deterministic checks that fire on file reads, edits, and writes outside the LLM at zero token cost. The agent cannot bypass them.
+- **Knowledge graph — the map.** A multi-language local SQLite + Tree-sitter AST graph of your entire project (code, migrations, config, docs) queried via MCP for instant structural answers and blast-radius analysis.
+- **Persistent memory (Cortex) — the continuity.** Cross-session and cross-model reasoning chains and memory nodes so switching models or starting a new session never drops architectural context.
+- **Skill suites — the playbook.** Slash commands and workflows across architecture, security, testing, CI/CD, and UI engineering.
+- **Control Panel — the command surface.** Unified local management across all supported AI harnesses.
 
 <p align="center">
-  <img src="assets/multi-language.png" alt="Same enforcement across multiple languages" width="800">
+  <img src="assets/multi-language.png" alt="Consistent enforcement across multiple languages" width="800">
 </p>
 
 ## See it in action
 
-Real scenarios where Composure does what vanilla Claude Code can't — full write-ups in **[use-cases/](use-cases/)**:
+Real scenarios where Composure gives AI engineering harnesses structural awareness, persistent memory, and deterministic quality gates — full write-ups in **[use-cases/](use-cases/)**:
 
 | Use case | What it shows |
 |----------|---------------|
@@ -72,7 +108,7 @@ Real scenarios where Composure does what vanilla Claude Code can't — full writ
 
 ## Contributing & issues
 
-Issues and pull requests are welcome here. See [CONTRIBUTING.md](CONTRIBUTING.md) and [CODEOWNERS](CODEOWNERS).
+Issues and pull requests are welcome here at [hrconsultnj/composure](https://github.com/hrconsultnj/composure). See [CONTRIBUTING.md](CONTRIBUTING.md) and [CODEOWNERS](CODEOWNERS).
 
 ## Licensing
 
