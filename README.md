@@ -63,6 +63,8 @@ Already running inside a supported harness? Run `/composure:sync` to bring your 
 
 This detects your stack, builds the local code knowledge graph, and enables the companion suites your project needs.
 
+Need to start over? See [Reinstalling from scratch](docs/reinstall-from-scratch.md).
+
 ## What's in the suite
 
 | Suite / Component | What it does |
