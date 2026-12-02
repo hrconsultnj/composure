@@ -33,6 +33,8 @@ Composure integrates natively with your AI coding harnesses from a single instal
 - **Muse**
 - **ZCode**
 
+New to Composure? Start with [Onboarding](docs/onboarding.md).
+
 ## Install
 
 One command — fresh install or update. Sets up the Composure CLI, Control Panel, local MCP servers, hooks, and skills under `~/.composure/`, authenticates your account, and wires up your installed harnesses.
